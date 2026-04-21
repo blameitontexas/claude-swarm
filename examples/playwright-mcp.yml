@@ -1,0 +1,15 @@
+version: 1
+swarm:
+  name: "Playwright MCP Demo"
+  main: lead
+  instances:
+    lead:
+      description: "Lead developer with access to the Playwright MCP server for browser automation"
+      directory: .
+      model: opus
+      prompt: "You are a developer with access to Playwright via MCP. Use it to automate browser tasks such as navigating pages, extracting content, and running end-to-end checks."
+      mcps:
+        - name: playwright
+          type: stdio
+          command: npx
+          args: ["@playwright/mcp@latest"]
